@@ -228,4 +228,3 @@ const interestSaved = computed(() =>
     </div>
   </div>
 </template>
-
