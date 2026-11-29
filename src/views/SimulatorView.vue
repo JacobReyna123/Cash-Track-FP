@@ -1,31 +1,38 @@
 <script setup>
 import { computed } from 'vue'
-import { Sliders } from '@lucide/vue'
+import { Sliders, AlertTriangle, CheckCircle2 } from '@lucide/vue'
 import { useCashTrack } from '@/composables/useCashTrack'
 import DebtVisualizerChart from '@/components/DebtVisualizerChart.vue'
 
 const {
   profile,
   grossMonthlyIncome,
-  netTakeHomePay,
   totalLivingExpenses,
   estimatedMonthlySalesTaxDrag,
   totalMinPayments,
-  leftoverCash,
   repaymentSchedule,
   baseSchedule
 } = useCashTrack()
 
+const estimatedTaxReserve = computed(() =>
+  Math.round((grossMonthlyIncome.value * Number(profile.value.effectiveTaxRate || 25)) / 100)
+)
+
+const simulatedTakeHome = computed(() =>
+  Math.max(0, grossMonthlyIncome.value - estimatedTaxReserve.value)
+)
+
 const simulatedBuffer = computed(() =>
-  Math.round((leftoverCash.value - Number(profile.value.extraMonthlyPayment || 0)) * 100) / 100
+  simulatedTakeHome.value -
+  totalLivingExpenses.value -
+  estimatedMonthlySalesTaxDrag.value -
+  (totalMinPayments.value + Number(profile.value.extraMonthlyPayment || 0))
 )
 
 const interestSaved = computed(() =>
   Math.max(0, Math.round(baseSchedule.value.totalInterestPaid - repaymentSchedule.value.totalInterestPaid))
 )
 </script>
-
-
 
 <template>
   <div class="space-y-6">
@@ -102,10 +109,9 @@ const interestSaved = computed(() =>
               <span class="font-mono text-slate-200">${{ estimatedTaxReserve.toLocaleString() }}</span>
             </div>
             <div class="flex justify-between text-xs font-semibold">
-  <span class="text-slate-200">Estimated take-home</span>
-  <span class="font-mono text-emerald-400">${{ netMonthlyIncome.toLocaleString() }}</span>
-</div>
-
+              <span class="text-slate-200">Estimated take-home</span>
+              <span class="font-mono text-emerald-400">${{ simulatedTakeHome.toLocaleString() }}</span>
+            </div>
           </div>
         </section>
 

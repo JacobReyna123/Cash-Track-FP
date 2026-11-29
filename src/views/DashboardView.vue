@@ -246,20 +246,13 @@ const previewMonths = computed(() => repaymentSchedule.value.months.slice(0, 3))
                 </tr>
               </thead>
               <tbody>
-  <tr v-for="month in previewMonths" :key="month.month">
-    <td class="font-medium">{{ month.dateLabel }}</td>
-    <td class="text-right font-mono-nums">
-      ${{ (month.totalPaid ?? 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
-    </td>
-    <td class="text-right font-mono-nums text-danger">
-      -${{ (month.interestPaid ?? 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
-    </td>
-    <td class="text-right font-mono-nums text-success">
-      -${{ (month.principalPaid ?? 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
-    </td>
-  </tr>
-</tbody>
-
+                <tr v-for="month in previewMonths" :key="month.month" class="border-b border-[#1A221E] last:border-0">
+                  <td class="px-3 py-2 text-slate-300">{{ month.label }}</td>
+                  <td class="px-3 py-2 text-right font-mono text-white">${{ month.payment.toLocaleString() }}</td>
+                  <td class="px-3 py-2 text-right font-mono text-rose-400">${{ month.interest.toLocaleString() }}</td>
+                  <td class="px-3 py-2 text-right font-mono text-emerald-400">${{ month.principal.toLocaleString() }}</td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </div>
