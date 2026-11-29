@@ -190,8 +190,10 @@ export function useCashTrack() {
     try {
       if (profile.value.zipTaxApiKey) {
         const res = await fetch(
-          `https://zip-tax.com{encodeURIComponent(profile.value.zipTaxApiKey)}&postalcode=${cleanZip}`
-        )
+  `https://zip-tax.com{encodeURIComponent(profile.value.zipTaxApiKey)}&postalcode=${cleanZip}`
+)
+
+
         if (res.ok) {
           const data = await res.json()
           if (data?.results?.length > 0) {
